@@ -975,4 +975,83 @@ function initialize3DVisualization(data) {
     } catch (error) {
         console.error("Error initializing 3D visualization:", error);
     }
+});
+
+/* ==========================
+   ENHANCED UI FEATURES
+   ========================== */
+
+// Scroll to Top Button
+const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+if (scrollToTopBtn) {
+    // Show/hide scroll to top button
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopBtn.classList.add('visible');
+        } else {
+            scrollToTopBtn.classList.remove('visible');
+        }
+    });
+
+    // Scroll to top when clicked
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// Intersection Observer for Fade-in Animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+// Observe sections for fade-in animation
+document.querySelectorAll('section:not(.hero-section)').forEach(section => {
+    observer.observe(section);
+});
+
+// Observe feature cards
+document.querySelectorAll('.feature-card').forEach(card => {
+    observer.observe(card);
+});
+
+// Observe step items
+document.querySelectorAll('.step-item').forEach(step => {
+    observer.observe(step);
+});
+
+// Observe tech items
+document.querySelectorAll('.tech-item').forEach(item => {
+    observer.observe(item);
+});
+
+// Enhanced smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
 }
